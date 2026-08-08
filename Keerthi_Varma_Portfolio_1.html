@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keerthi Varma K.K — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F1EA;
+    --paper-2:#EBE7DC;
+    --ink:#182644;
+    --charcoal:#2A2C2F;
+    --slate:#5B6470;
+    --brass:#96702F;
+    --brass-soft:#B08A46;
+    --line:#D8D2C2;
+    --line-strong:#C7C0AC;
+    --white:#FBFAF7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Source Serif 4',serif; color:var(--ink); font-weight:600; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .label{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--brass); font-weight:500;
+  }
+
+  header.topbar{
+    position:sticky; top:0; z-index:80;
+    background:rgba(243,241,234,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  header.topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+  }
+  .wordmark{font-family:'Source Serif 4',serif; font-weight:600; font-size:18px; color:var(--ink); letter-spacing:0.01em;}
+  .navlinks{display:flex; gap:36px; list-style:none;}
+  .navlinks a{
+    text-decoration:none; color:var(--slate); font-size:13.5px; font-weight:500;
+    letter-spacing:0.02em; transition:color .2s ease; position:relative;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--ink);}
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:-4px; width:0; height:1px;
+    background:var(--brass); transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+
+  .hero{padding:88px 0 72px;}
+  .hero .wrap{max-width:680px;}
+
+  .hero-copy .label{display:block; margin-bottom:18px;}
+  h1.display-name{
+    font-size:clamp(34px,4.6vw,52px); line-height:1.08; margin-bottom:16px;
+  }
+  .hero-role{
+    font-family:'Source Serif 4',serif; font-style:italic; font-weight:500;
+    font-size:19px; color:var(--brass); margin-bottom:22px;
+  }
+  .hero-lede{
+    max-width:520px; color:var(--charcoal); font-size:16.5px; margin-bottom:30px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13.5px; font-weight:600; text-decoration:none;
+    padding:12px 22px; letter-spacing:0.02em; border-radius:2px;
+    transition:all .2s ease;
+  }
+  .btn-primary{background:var(--ink); color:var(--white); border:1px solid var(--ink);}
+  .btn-primary:hover{background:var(--brass); border-color:var(--brass);}
+  .btn-outline{border:1px solid var(--line-strong); color:var(--ink); background:transparent;}
+  .btn-outline:hover{border-color:var(--ink);}
+
+  .credential-strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--paper-2);
+  }
+  .credential-strip .wrap{
+    display:flex; flex-wrap:wrap; gap:0;
+    padding:0;
+  }
+  .cred{
+    flex:1; min-width:150px; padding:22px 32px;
+    border-right:1px solid var(--line);
+  }
+  .cred:last-child{border-right:none;}
+  .cred .k{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--slate); margin-bottom:6px;}
+  .cred .v{font-family:'Source Serif 4',serif; font-size:16.5px; color:var(--ink); font-weight:600;}
+
+  section{padding:80px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:44px; flex-wrap:wrap; gap:10px;}
+  .sec-head h2{font-size:clamp(24px,3vw,30px);}
+  .sec-num{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--slate);}
+
+  .profile-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:56px;}
+  .profile-grid p{color:var(--charcoal); margin-bottom:16px; font-size:16px;}
+  .profile-grid p:last-child{margin-bottom:0;}
+  .fact-sheet{border:1px solid var(--line-strong); background:var(--white); padding:28px 30px;}
+  .fact-sheet h3{font-size:14px; font-family:'IBM Plex Mono',monospace; color:var(--slate); text-transform:uppercase; letter-spacing:0.08em; font-weight:500; margin-bottom:18px;}
+  .fact-row{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line);}
+  .fact-row:last-child{border-bottom:none;}
+  .fact-row dt{color:var(--slate); font-size:13.5px;}
+  .fact-row dd{color:var(--ink); font-weight:600; font-size:13.5px; text-align:right;}
+  @media (max-width:760px){ .profile-grid{grid-template-columns:1fr;} }
+
+  .exp-entry{display:grid; grid-template-columns:150px 1fr; gap:32px; padding:28px 0; border-top:1px solid var(--line);}
+  .exp-entry:first-of-type{border-top:none;}
+  .exp-when{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--slate); padding-top:3px;}
+  .exp-role{font-family:'Source Serif 4',serif; font-size:19px; color:var(--ink); font-weight:600; margin-bottom:2px;}
+  .exp-org{font-size:13.5px; color:var(--brass); font-weight:600; margin-bottom:14px;}
+  .exp-entry ul{padding-left:18px; color:var(--charcoal); font-size:15px;}
+  .exp-entry li{margin-bottom:7px;}
+  @media (max-width:640px){ .exp-entry{grid-template-columns:1fr; gap:8px;} }
+
+  .case{
+    border:1px solid var(--line-strong); background:var(--white);
+    margin-bottom:28px; overflow:hidden;
+  }
+  .case:last-child{margin-bottom:0;}
+  .case-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 32px; border-bottom:1px solid var(--line); flex-wrap:wrap; gap:12px;
+  }
+  .case-head-left{display:flex; align-items:baseline; gap:16px;}
+  .case-index{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--brass-soft);}
+  .case-title{font-size:22px;}
+  .case-stack{display:flex; gap:8px; flex-wrap:wrap;}
+  .stack-pill{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.04em;
+    padding:5px 11px; border:1px solid var(--line-strong); color:var(--slate);
+  }
+  .case-body{padding:30px 32px;}
+  .case-summary{color:var(--charcoal); font-size:15.5px; margin-bottom:26px; max-width:680px;}
+  .triptych{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-top:1px solid var(--line);}
+  .tri-col{padding:22px 26px 4px; border-left:1px solid var(--line);}
+  .tri-col:first-child{border-left:none; padding-left:0;}
+  .tri-col h4{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--brass); margin-bottom:10px; font-weight:500;}
+  .tri-col p{font-size:14px; color:var(--charcoal);}
+  @media (max-width:760px){
+    .triptych{grid-template-columns:1fr;}
+    .tri-col{border-left:none; border-top:1px solid var(--line); padding:20px 0;}
+    .tri-col:first-child{border-top:none;}
+  }
+
+  .cap-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:0; border:1px solid var(--line-strong);}
+  .cap-block{padding:26px 30px; border-bottom:1px solid var(--line);}
+  .cap-block:nth-child(odd){border-right:1px solid var(--line);}
+  .cap-block h3{font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.09em; color:var(--slate); font-weight:500; margin-bottom:14px;}
+  .cap-list{display:flex; flex-wrap:wrap; gap:9px;}
+  .cap-item{
+    font-size:13.5px; color:var(--ink); background:var(--paper-2);
+    border:1px solid var(--line); padding:7px 14px;
+  }
+  @media (max-width:640px){
+    .cap-grid{grid-template-columns:1fr;}
+    .cap-block:nth-child(odd){border-right:none;}
+  }
+
+  .contact-band{
+    background:var(--ink); color:var(--white); padding:76px 0;
+  }
+  .contact-band .label{color:var(--brass-soft);}
+  .contact-band h2{color:var(--white); font-size:clamp(26px,4vw,36px); margin:14px 0 18px; max-width:600px;}
+  .contact-band p{color:#C7CDDA; max-width:520px; margin-bottom:32px; font-size:16px;}
+  .contact-band .btn-primary{background:var(--brass); border-color:var(--brass); color:var(--ink);}
+  .contact-band .btn-primary:hover{background:var(--brass-soft); border-color:var(--brass-soft);}
+  .contact-band .btn-outline{border-color:#3C4A6B; color:var(--white);}
+  .contact-band .btn-outline:hover{border-color:var(--white);}
+
+  footer{padding:30px 0; text-align:center;}
+  footer p{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--slate);}
+
+  @media (prefers-reduced-motion: reduce){ * {transition:none !important;} }
+
+  :focus-visible{outline:2px solid var(--brass); outline-offset:2px;}
+
+  /* ===== MOBILE ===== */
+  @media (max-width:720px){
+    .wrap{padding:0 20px;}
+    header.topbar .wrap{padding:16px 20px;}
+    .wordmark{font-size:15px;}
+    .navlinks{gap:14px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+    .navlinks::-webkit-scrollbar{display:none;}
+    .navlinks li{white-space:nowrap;}
+    .navlinks a{font-size:12px;}
+
+    .hero{padding:52px 0 48px;}
+    .hero-lede{max-width:100%;}
+
+    .credential-strip .wrap{flex-direction:column;}
+    .cred{border-right:none; border-bottom:1px solid var(--line); padding:16px 20px;}
+    .cred:last-child{border-bottom:none;}
+
+    section{padding:56px 0;}
+    .sec-head{margin-bottom:28px;}
+
+    .case-body{padding:22px 20px;}
+    .case-head{padding:20px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="wordmark">Keerthi Varma K.K</div>
+    <ul class="navlinks">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#work">Selected Work</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="label">Computer Science &amp; Engineering</span>
+      <h1 class="display-name">Keerthi Varma K.K</h1>
+      <div class="hero-role">Building considered, data-driven software</div>
+      <p class="hero-lede">A final-year engineering student who works at the intersection of database design and interface design — most recently on a real-time matching system and a rule-based access engine. I care about software that is well-structured underneath and legible on the surface.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">Review My Work</a>
+        <a class="btn btn-outline" href="https://linkedin.com/in/keerthi-varma-k-k-964563317" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="credential-strip">
+  <div class="wrap">
+    <div class="cred">
+      <div class="k">Institution</div>
+      <div class="v">Kumaraguru College of Technology</div>
+    </div>
+    <div class="cred">
+      <div class="k">Graduating</div>
+      <div class="v">2026</div>
+    </div>
+    <div class="cred">
+      <div class="k">GPA</div>
+      <div class="v">7.6 / 10</div>
+    </div>
+    <div class="cred">
+      <div class="k">Status</div>
+      <div class="v">Open to Internships</div>
+    </div>
+  </div>
+</div>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Profile</h2>
+      <span class="sec-num">01</span>
+    </div>
+    <div class="profile-grid">
+      <div>
+        <p>I'm a third-year Computer Science &amp; Engineering student with a practical focus on relational database design, rule-based application logic, and front-end interfaces built in React. My two most substantial projects — a real-time taxi dispatch platform and a contextual access-control engine — reflect the kind of problem I gravitate toward: systems where the data model has to be correct and the interface has to make that correctness visible to the user.</p>
+        <p>Before turning fully toward development, I spent time in a digital marketing internship handling data entry and campaign reporting, which gave me an early, ground-level appreciation for data accuracy and workflow discipline — habits that carry directly into how I approach database work today.</p>
+        <p>I'm currently seeking internship and full-time roles where I can apply this foundation to production software.</p>
+      </div>
+      <div class="fact-sheet">
+        <h3>At a Glance</h3>
+        <dl>
+          <div class="fact-row"><dt>Degree</dt><dd>B.E. Computer Science &amp; Engineering</dd></div>
+          <div class="fact-row"><dt>Languages</dt><dd>Python, SQL</dd></div>
+          <div class="fact-row"><dt>Frontend</dt><dd>React, JSX</dd></div>
+          <div class="fact-row"><dt>Tools</dt><dd>Excel, Figma, Git</dd></div>
+          <div class="fact-row"><dt>GitHub</dt><dd><a href="https://github.com/keerthivarma20" target="_blank" rel="noopener">keerthivarma20</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <span class="sec-num">02</span>
+    </div>
+    <div class="exp-entry">
+      <div class="exp-when">2024</div>
+      <div>
+        <div class="exp-role">Data Entry &amp; Digital Marketing Intern</div>
+        <div class="exp-org">Hashfame Digital Marketing</div>
+        <ul>
+          <li>Maintained high data-quality standards across marketing databases through accurate, high-volume data entry.</li>
+          <li>Organized client data, tracked campaign metrics, and prepared performance reports used in client-facing reviews.</li>
+          <li>Worked with the marketing team to streamline data workflows, improving record accuracy across large datasets.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected Work</h2>
+      <span class="sec-num">03</span>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div class="case-head-left">
+          <span class="case-index">Case 01</span>
+          <h3 class="case-title">QuickRide</h3>
+        </div>
+        <div class="case-stack">
+          <span class="stack-pill">SQL</span>
+          <span class="stack-pill">Database Design</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <p class="case-summary">A smart taxi booking platform designed around one constraint: every rider gets matched to a driver within three minutes, with no manual intervention.</p>
+        <div class="triptych">
+          <div class="tri-col">
+            <h4>Challenge</h4>
+            <p>Manual ride assignment created delays and inconsistent wait times as request volume grew.</p>
+          </div>
+          <div class="tri-col">
+            <h4>Approach</h4>
+            <p>Designed a relational schema to track ride requests and driver locations in real time, with a proximity-based auto-assignment algorithm sitting on top of it.</p>
+          </div>
+          <div class="tri-col">
+            <h4>Outcome</h4>
+            <p>Guaranteed ride assignment within three minutes, with structured queries keeping lookups fast and data consistent under concurrent bookings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-head">
+        <div class="case-head-left">
+          <span class="case-index">Case 02</span>
+          <h3 class="case-title">The Denier</h3>
+        </div>
+        <div class="case-stack">
+          <span class="stack-pill">React</span>
+          <span class="stack-pill">JSX</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <p class="case-summary">An access-control engine that replaces a generic "denied" message with a specific, human-readable reason — built to make permission logic legible rather than opaque.</p>
+        <div class="triptych">
+          <div class="tri-col">
+            <h4>Challenge</h4>
+            <p>Most access-denial flows give users no useful information about why a request failed.</p>
+          </div>
+          <div class="tri-col">
+            <h4>Approach</h4>
+            <p>Built an extensible rule engine in React to evaluate requests against context, paired with a UI that surfaces the reasoning behind each decision.</p>
+          </div>
+          <div class="tri-col">
+            <h4>Outcome</h4>
+            <p>Clear, contextual denial messages that improved user understanding and made the system easy to extend to new scenarios.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Capabilities</h2>
+      <span class="sec-num">04</span>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-block">
+        <h3>Languages &amp; Query</h3>
+        <div class="cap-list">
+          <span class="cap-item">Python</span>
+          <span class="cap-item">SQL</span>
+        </div>
+      </div>
+      <div class="cap-block">
+        <h3>Frontend</h3>
+        <div class="cap-list">
+          <span class="cap-item">React</span>
+          <span class="cap-item">JSX</span>
+        </div>
+      </div>
+      <div class="cap-block">
+        <h3>Tools &amp; Software</h3>
+        <div class="cap-list">
+          <span class="cap-item">Microsoft Excel</span>
+          <span class="cap-item">Figma</span>
+          <span class="cap-item">Git / GitHub</span>
+        </div>
+      </div>
+      <div class="cap-block">
+        <h3>Core Competencies</h3>
+        <div class="cap-list">
+          <span class="cap-item">Database Design</span>
+          <span class="cap-item">UI Prototyping</span>
+          <span class="cap-item">Data Entry</span>
+          <span class="cap-item">Digital Marketing Support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-band" style="border-top:1px solid var(--line);">
+  <div class="wrap">
+    <span class="label">Get in Touch</span>
+    <h2>Open to internship and full-time software development roles.</h2>
+    <p>I'm glad to walk through the reasoning behind either project in more detail, or discuss how my background fits a specific team's needs.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://linkedin.com/in/keerthi-varma-k-k-964563317" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-outline" href="https://github.com/keerthivarma20" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Keerthi Varma K.K</p>
+</footer>
+
+</body>
+</html>
